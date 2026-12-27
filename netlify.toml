@@ -1,0 +1,13 @@
+[build]
+command = "mkdir -p public netlify/functions && cp index.html public/index.html && cp account.mjs netlify/functions/account.mjs"
+publish = "public"
+functions = "netlify/functions"
+[functions]
+node_bundler = "esbuild"
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "no-referrer"
+X-Frame-Options = "DENY"
+
